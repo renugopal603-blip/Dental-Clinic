@@ -37,8 +37,8 @@ export function SmilixToothLogo({ light = false }) {
     >
       <defs>
         <linearGradient id="smilixGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor={light ? '#FFFFFF' : '#38BDF8'} />
-          <stop offset="100%" stopColor={light ? '#E0F2FE' : '#0E6278'} />
+          <stop offset="0%" stopColor={light ? '#FFFFFF' : '#13A89E'} />
+          <stop offset="100%" stopColor={light ? '#EAF6F8' : '#0D5968'} />
         </linearGradient>
       </defs>
       <path
@@ -50,7 +50,7 @@ export function SmilixToothLogo({ light = false }) {
       />
       <path
         d="M16.5 18.5C18.5 22 29.5 22 31.5 18.5"
-        stroke={light ? '#7DD3FC' : '#0EA5E9'}
+        stroke={light ? '#13A89E' : '#13A89E'}
         strokeWidth="2.5"
         strokeLinecap="round"
       />
@@ -78,29 +78,35 @@ export default function Navbar() {
   }, []);
 
   const navLinkClass = ({ isActive }) =>
-    `relative py-1 text-base font-bold transition-colors duration-300 lg:text-[17px] ${isActive
-      ? 'text-[#0E6278] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-[#38BDF8]'
-      : 'text-slate-700 hover:text-[#0E6278]'
+    `relative py-1.5 text-[15px] font-semibold transition-colors duration-200 ${isActive
+      ? 'text-[#0D5968] after:absolute after:bottom-0 after:left-0 after:h-[2.5px] after:w-full after:rounded-full after:bg-[#13A89E]'
+      : 'text-[#183B45]/80 hover:text-[#0D5968]'
     }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-sm backdrop-blur-md">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2.5 sm:gap-3">
-          <SmilixToothLogo />
+        <Link
+          to="/"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="flex items-center gap-3"
+        >
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF6F8] p-1.5 ring-1 ring-[#E2E8F0]">
+            <SmilixToothLogo />
+          </div>
           <div>
-            <span className="block whitespace-nowrap text-lg font-extrabold leading-none tracking-tight text-[#0B253A] sm:text-xl">
+            <span className="block whitespace-nowrap text-lg font-extrabold leading-tight tracking-tight text-[#183B45] sm:text-xl">
               Divya Dental Clinic
             </span>
-            <span className="mt-1 block text-xs font-semibold text-slate-600">
-              crafting healthy smiles
+            <span className="block text-[11px] font-medium tracking-wide text-[#13A89E] uppercase">
+              Crafting Healthy Smiles
             </span>
           </div>
         </Link>
 
-        {/* Desktop Links (6 items matching mockup) */}
-        <div className="hidden items-center gap-6 xl:gap-8 lg:flex">
+        {/* Desktop Links */}
+        <div className="hidden items-center gap-7 lg:flex xl:gap-9">
           <NavLink to="/" end className={navLinkClass}>
             Home
           </NavLink>
@@ -117,53 +123,67 @@ export default function Navbar() {
             <NavLink
               to="/treatments"
               className={({ isActive }) =>
-                `relative flex items-center gap-1 py-1 text-base font-bold transition-colors duration-300 lg:text-[17px] ${isActive
-                  ? 'text-[#0E6278] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-[#38BDF8]'
-                  : 'text-slate-700 hover:text-[#0E6278]'
+                `relative flex items-center gap-1 py-1.5 text-[15px] font-semibold transition-colors duration-200 ${isActive
+                  ? 'text-[#0D5968] after:absolute after:bottom-0 after:left-0 after:h-[2.5px] after:w-full after:rounded-full after:bg-[#13A89E]'
+                  : 'text-[#183B45]/80 hover:text-[#0D5968]'
                 }`
               }
             >
               Treatments
               <ChevronDown
-                className={`h-4 w-4 transition-transform duration-300 ${treatmentsOpen ? 'rotate-180' : ''
+                className={`h-4 w-4 transition-transform duration-200 ${treatmentsOpen ? 'rotate-180 text-[#13A89E]' : ''
                   }`}
               />
             </NavLink>
 
             <div
-              className={`absolute left-0 top-full w-[460px] origin-top pt-3 transition-all duration-300 ${treatmentsOpen
-                ? 'visible scale-y-100 opacity-100'
-                : 'invisible scale-y-90 opacity-0'
+              className={`absolute left-0 top-full w-[480px] origin-top pt-3 transition-all duration-200 ${treatmentsOpen
+                ? 'visible translate-y-0 opacity-100'
+                : 'invisible -translate-y-1 opacity-0'
                 }`}
             >
-              <div className="grid grid-cols-2 gap-2 rounded-2xl border border-sky-100 bg-[#0E6278] p-3 shadow-xl">
-                <div className="flex flex-col gap-0.5">
-                  {treatmentLinks
-                    .slice(0, Math.ceil(treatmentLinks.length / 2))
-                    .map((item) => (
-                      <Link
-                        key={item.slug}
-                        to={`/treatments/${item.slug}`}
-                        onClick={() => setTreatmentsOpen(false)}
-                        className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white transition hover:bg-white/15"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
+              <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xl">
+                <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#EAF6F8] px-4 py-2.5">
+                  <span className="text-xs font-bold tracking-wider text-[#0D5968] uppercase">
+                    Dental Services ({treatmentLinks.length})
+                  </span>
+                  <Link
+                    to="/treatments"
+                    onClick={() => setTreatmentsOpen(false)}
+                    className="text-xs font-semibold text-[#13A89E] hover:text-[#0D5968]"
+                  >
+                    View All &rarr;
+                  </Link>
                 </div>
-                <div className="flex flex-col gap-0.5">
-                  {treatmentLinks
-                    .slice(Math.ceil(treatmentLinks.length / 2))
-                    .map((item) => (
-                      <Link
-                        key={item.slug}
-                        to={`/treatments/${item.slug}`}
-                        onClick={() => setTreatmentsOpen(false)}
-                        className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white transition hover:bg-white/15"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
+                <div className="grid grid-cols-2 gap-2 p-3">
+                  <div className="flex flex-col gap-0.5">
+                    {treatmentLinks
+                      .slice(0, Math.ceil(treatmentLinks.length / 2))
+                      .map((item) => (
+                        <Link
+                          key={item.slug}
+                          to={`/treatments/${item.slug}`}
+                          onClick={() => setTreatmentsOpen(false)}
+                          className="block rounded-xl px-3 py-2 text-sm font-medium text-[#183B45] transition hover:bg-[#EAF6F8] hover:text-[#0D5968]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    {treatmentLinks
+                      .slice(Math.ceil(treatmentLinks.length / 2))
+                      .map((item) => (
+                        <Link
+                          key={item.slug}
+                          to={`/treatments/${item.slug}`}
+                          onClick={() => setTreatmentsOpen(false)}
+                          className="block rounded-xl px-3 py-2 text-sm font-medium text-[#183B45] transition hover:bg-[#EAF6F8] hover:text-[#0D5968]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -181,9 +201,9 @@ export default function Navbar() {
         <div className="hidden items-center lg:flex">
           <BlobButton
             to="/book-appointment"
-            className="px-7 py-3.5 text-base font-bold shadow-md shadow-[#0E6278]/20"
+            className="px-6 py-2.5 text-sm font-semibold shadow-sm"
           >
-            <Calendar className="h-5 w-5" />
+            <Calendar className="h-4 w-4" />
             Book Appointment
           </BlobButton>
         </div>
@@ -193,37 +213,49 @@ export default function Navbar() {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle Menu"
-          className="rounded-xl border border-sky-200 bg-sky-50 p-2.5 text-[#0B253A] lg:hidden"
+          className="rounded-xl border border-[#E2E8F0] bg-[#EAF6F8] p-2.5 text-[#183B45] transition hover:border-[#13A89E] lg:hidden"
         >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </nav>
 
       {/* Mobile/Tablet Drawer */}
       {mobileOpen && (
-        <div className="border-t border-sky-100 bg-white px-4 pb-6 pt-3 lg:hidden">
-          <div className="flex flex-col space-y-1.5">
+        <div className="border-t border-[#E2E8F0] bg-white px-4 pb-6 pt-3 lg:hidden">
+          <div className="flex flex-col space-y-1">
             <NavLink
               to="/"
               end
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-sky-50"
+              className={({ isActive }) =>
+                `rounded-xl px-3.5 py-2.5 text-sm font-semibold ${
+                  isActive
+                    ? 'bg-[#EAF6F8] text-[#0D5968]'
+                    : 'text-[#183B45] hover:bg-[#EAF6F8]/60'
+                }`
+              }
             >
               Home
             </NavLink>
             <NavLink
               to="/about"
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-sky-50"
+              className={({ isActive }) =>
+                `rounded-xl px-3.5 py-2.5 text-sm font-semibold ${
+                  isActive
+                    ? 'bg-[#EAF6F8] text-[#0D5968]'
+                    : 'text-[#183B45] hover:bg-[#EAF6F8]/60'
+                }`
+              }
             >
               About Us
             </NavLink>
             <div>
-              <div className="flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-sky-50">
+              <div className="flex items-center justify-between rounded-xl px-3.5 py-2.5 hover:bg-[#EAF6F8]/60">
                 <NavLink
                   to="/treatments"
                   onClick={() => setMobileOpen(false)}
-                  className="text-base font-semibold text-slate-800"
+                  className="text-sm font-semibold text-[#183B45]"
                 >
                   Treatments
                 </NavLink>
@@ -231,7 +263,7 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setMobileTreatmentsOpen((prev) => !prev)}
                   aria-label="Toggle Treatments Submenu"
-                  className="rounded-lg p-1 text-slate-600 hover:bg-sky-100"
+                  className="rounded-lg p-1 text-[#0D5968] hover:bg-[#EAF6F8]"
                 >
                   <ChevronDown
                     className={`h-4 w-4 transition-transform duration-200 ${mobileTreatmentsOpen ? 'rotate-180' : ''
@@ -240,7 +272,7 @@ export default function Navbar() {
                 </button>
               </div>
               {mobileTreatmentsOpen && (
-                <div className="mt-1 ml-3 flex flex-col space-y-1 border-l-2 border-sky-200 pl-3">
+                <div className="mt-1 ml-3 grid max-h-64 grid-cols-1 gap-0.5 overflow-y-auto border-l-2 border-[#13A89E]/40 pl-3 sm:grid-cols-2">
                   {treatmentLinks.map((item) => (
                     <Link
                       key={item.slug}
@@ -249,7 +281,7 @@ export default function Navbar() {
                         setMobileTreatmentsOpen(false);
                         setMobileOpen(false);
                       }}
-                      className="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 hover:bg-sky-50 hover:text-[#0E6278]"
+                      className="rounded-lg px-2.5 py-2 text-xs font-medium text-[#64748B] hover:bg-[#EAF6F8] hover:text-[#0D5968]"
                     >
                       {item.label}
                     </Link>
@@ -260,25 +292,39 @@ export default function Navbar() {
             <NavLink
               to="/book-appointment"
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-sky-50"
+              className={({ isActive }) =>
+                `rounded-xl px-3.5 py-2.5 text-sm font-semibold ${
+                  isActive
+                    ? 'bg-[#EAF6F8] text-[#0D5968]'
+                    : 'text-[#183B45] hover:bg-[#EAF6F8]/60'
+                }`
+              }
             >
               Appointments
             </NavLink>
             <NavLink
               to="/contact"
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-sky-50"
+              className={({ isActive }) =>
+                `rounded-xl px-3.5 py-2.5 text-sm font-semibold ${
+                  isActive
+                    ? 'bg-[#EAF6F8] text-[#0D5968]'
+                    : 'text-[#183B45] hover:bg-[#EAF6F8]/60'
+                }`
+              }
             >
               Contact
             </NavLink>
-            <BlobButton
-              to="/book-appointment"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 px-5 py-3 text-base font-semibold"
-            >
-              <Calendar className="h-4 w-4" />
-              Book Appointment
-            </BlobButton>
+            <div className="pt-2">
+              <BlobButton
+                to="/book-appointment"
+                onClick={() => setMobileOpen(false)}
+                className="w-full px-5 py-3 text-sm font-semibold"
+              >
+                <Calendar className="h-4 w-4" />
+                Book Appointment
+              </BlobButton>
+            </div>
           </div>
         </div>
       )}

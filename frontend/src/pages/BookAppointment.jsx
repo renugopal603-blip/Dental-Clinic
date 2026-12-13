@@ -146,86 +146,89 @@ export default function BookAppointment() {
   };
 
   return (
-    <div className="bg-sky-50/50 py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 text-sm font-bold tracking-wider text-teal-600 uppercase">
+    <div className="bg-white">
+      {/* Header */}
+      <section className="border-b border-[#E2E8F0] bg-[#EAF6F8] py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#13A89E] uppercase">
             <CalendarCheck2 className="h-4 w-4" /> Online Appointment
           </span>
-          <h1 className="mt-2 text-4xl font-extrabold text-slate-900 sm:text-5xl">
+          <h1 className="mt-2 text-3xl font-extrabold text-[#183B45] sm:text-5xl">
             Book Your Dental Visit
           </h1>
-          <p className="mt-3 text-base text-slate-600">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#64748B] sm:text-base">
             Schedule a consultation at Divya Dental Clinic, Veerappa Nagar,
-            Krishnagiri and receive an instant booking reference.
+            Krishnagiri and send your booking directly via WhatsApp.
           </p>
         </div>
+      </section>
 
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         {confirmedBooking ? (
           /* BOOKING CONFIRMATION CARD */
-          <div className="mx-auto mt-10 max-w-2xl rounded-[24px] border border-teal-500/30 bg-white p-8 shadow-xl animate-fade-up">
+          <div className="mx-auto max-w-2xl rounded-2xl border border-[#13A89E]/40 bg-white p-6 shadow-sm animate-fade-up sm:p-8">
             <div className="flex flex-col items-center text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF6F8] text-[#13A89E]">
                 <CheckCircle2 className="h-10 w-10" />
               </div>
-              <h2 className="mt-4 text-2xl font-extrabold text-slate-900">
+              <h2 className="mt-4 text-2xl font-extrabold text-[#183B45]">
                 Appointment Request Confirmed!
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1.5 text-sm text-[#64748B]">
                 Your appointment has been saved. WhatsApp is opening with your booking
                 details pre-filled — please tap <strong>Send</strong> in WhatsApp to
                 notify the clinic.
               </p>
 
-              <div className="mt-5 rounded-2xl border border-teal-200 bg-sky-50 px-6 py-3">
-                <span className="block text-xs font-semibold tracking-wider text-slate-500 uppercase">
+              <div className="mt-5 rounded-2xl border border-[#E2E8F0] bg-[#EAF6F8] px-6 py-3">
+                <span className="block text-xs font-semibold tracking-wider text-[#64748B] uppercase">
                   Booking Reference ID
                 </span>
-                <span className="text-2xl font-extrabold tracking-wide text-teal-700">
+                <span className="text-2xl font-extrabold tracking-wide text-[#0D5968]">
                   {confirmedBooking.bookingId}
                 </span>
               </div>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-slate-100 bg-slate-50/70 p-5 text-sm sm:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-[#E2E8F0] bg-[#EAF6F8]/40 p-5 text-sm sm:grid-cols-2">
               <div>
-                <span className="text-xs font-semibold text-slate-500">Patient Name</span>
-                <p className="font-bold text-slate-900">{confirmedBooking.patientName}</p>
+                <span className="text-xs font-semibold text-[#64748B]">Patient Name</span>
+                <p className="font-bold text-[#183B45]">{confirmedBooking.patientName}</p>
               </div>
               <div>
-                <span className="text-xs font-semibold text-slate-500">Phone Number</span>
-                <p className="font-bold text-slate-900">{confirmedBooking.phone}</p>
+                <span className="text-xs font-semibold text-[#64748B]">Phone Number</span>
+                <p className="font-bold text-[#183B45]">{confirmedBooking.phone}</p>
               </div>
               <div>
-                <span className="text-xs font-semibold text-slate-500">Email Address</span>
-                <p className="font-bold text-slate-900">{confirmedBooking.email}</p>
+                <span className="text-xs font-semibold text-[#64748B]">Email Address</span>
+                <p className="font-bold text-[#183B45]">{confirmedBooking.email}</p>
               </div>
               <div>
-                <span className="text-xs font-semibold text-slate-500">Status</span>
-                <p className="inline-block rounded-full bg-amber-100 px-3 py-0.5 text-xs font-bold text-amber-800">
+                <span className="text-xs font-semibold text-[#64748B]">Status</span>
+                <p className="mt-0.5 inline-block rounded-full bg-amber-100 px-3 py-0.5 text-xs font-bold text-amber-800">
                   {confirmedBooking.status}
                 </p>
               </div>
               <div className="sm:col-span-2">
-                <span className="text-xs font-semibold text-slate-500">Treatment</span>
-                <p className="font-bold text-teal-700">{confirmedBooking.treatment}</p>
+                <span className="text-xs font-semibold text-[#64748B]">Treatment</span>
+                <p className="font-bold text-[#0D5968]">{confirmedBooking.treatment}</p>
               </div>
               <div>
-                <span className="text-xs font-semibold text-slate-500">Date</span>
-                <p className="font-bold text-slate-900">
+                <span className="text-xs font-semibold text-[#64748B]">Date</span>
+                <p className="font-bold text-[#183B45]">
                   {confirmedBooking.appointmentDate}
                 </p>
               </div>
               <div>
-                <span className="text-xs font-semibold text-slate-500">Time Slot</span>
-                <p className="font-bold text-slate-900">
+                <span className="text-xs font-semibold text-[#64748B]">Time Slot</span>
+                <p className="font-bold text-[#183B45]">
                   {confirmedBooking.appointmentTime}
                 </p>
               </div>
               {confirmedBooking.message && (
                 <div className="sm:col-span-2">
-                  <span className="text-xs font-semibold text-slate-500">Notes</span>
-                  <p className="text-slate-700">{confirmedBooking.message}</p>
+                  <span className="text-xs font-semibold text-[#64748B]">Notes</span>
+                  <p className="text-[#183B45]">{confirmedBooking.message}</p>
                 </div>
               )}
             </div>
@@ -235,7 +238,7 @@ export default function BookAppointment() {
                 href={buildWhatsAppBookingUrl(confirmedBooking)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1EB954]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#13A89E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0D5968]"
               >
                 <MessageCircle className="h-4 w-4" />
                 Send via WhatsApp
@@ -258,12 +261,15 @@ export default function BookAppointment() {
           </div>
         ) : (
           /* BOOKING FORM */
-          <div className="mt-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
             <form
               onSubmit={handleSubmit}
-              className="rounded-[24px] border border-teal-600/20 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7"
+              className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8 lg:col-span-7"
             >
-              <h2 className="text-xl font-bold text-slate-900">Patient &amp; Visit Details</h2>
+              <h2 className="text-xl font-bold text-[#183B45]">Patient &amp; Visit Details</h2>
+              <p className="mt-1 text-sm text-[#64748B]">
+                Fill in your details below to reserve your preferred consultation slot.
+              </p>
 
               {errorMsg && (
                 <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
@@ -273,7 +279,7 @@ export default function BookAppointment() {
 
               <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#183B45]">
                     Patient Name *
                   </label>
                   <input
@@ -283,12 +289,12 @@ export default function BookAppointment() {
                     value={form.patientName}
                     onChange={handleChange}
                     placeholder="Enter full name"
-                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-4 py-3 text-sm outline-none focus:border-teal-600 focus:bg-white"
+                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#EAF6F8]/40 px-4 py-3 text-sm text-[#183B45] outline-none transition focus:border-[#13A89E] focus:bg-white focus:ring-2 focus:ring-[#13A89E]/20"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#183B45]">
                     Phone Number *
                   </label>
                   <input
@@ -297,13 +303,13 @@ export default function BookAppointment() {
                     required
                     value={form.phone}
                     onChange={handleChange}
-                    placeholder="+91 98400 XXXXX"
-                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-4 py-3 text-sm outline-none focus:border-teal-600 focus:bg-white"
+                    placeholder="07339514432"
+                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#EAF6F8]/40 px-4 py-3 text-sm text-[#183B45] outline-none transition focus:border-[#13A89E] focus:bg-white focus:ring-2 focus:ring-[#13A89E]/20"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#183B45]">
                     Email Address *
                   </label>
                   <input
@@ -313,12 +319,12 @@ export default function BookAppointment() {
                     value={form.email}
                     onChange={handleChange}
                     placeholder="patient@example.com"
-                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-4 py-3 text-sm outline-none focus:border-teal-600 focus:bg-white"
+                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#EAF6F8]/40 px-4 py-3 text-sm text-[#183B45] outline-none transition focus:border-[#13A89E] focus:bg-white focus:ring-2 focus:ring-[#13A89E]/20"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#183B45]">
                     Select Treatment *
                   </label>
                   <select
@@ -326,7 +332,7 @@ export default function BookAppointment() {
                     required
                     value={form.treatment}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-4 py-3 text-sm outline-none focus:border-teal-600 focus:bg-white"
+                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#EAF6F8]/40 px-4 py-3 text-sm text-[#183B45] outline-none transition focus:border-[#13A89E] focus:bg-white focus:ring-2 focus:ring-[#13A89E]/20"
                   >
                     <option value="">-- Choose Treatment --</option>
                     {treatments.map((t) => (
@@ -338,7 +344,7 @@ export default function BookAppointment() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#183B45]">
                     Appointment Date *
                   </label>
                   <input
@@ -348,12 +354,12 @@ export default function BookAppointment() {
                     min={todayStr}
                     value={form.appointmentDate}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-4 py-3 text-sm outline-none focus:border-teal-600 focus:bg-white"
+                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#EAF6F8]/40 px-4 py-3 text-sm text-[#183B45] outline-none transition focus:border-[#13A89E] focus:bg-white focus:ring-2 focus:ring-[#13A89E]/20"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-2 block text-xs font-semibold text-[#183B45]">
                     Preferred Appointment Time *
                   </label>
                   <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -366,8 +372,8 @@ export default function BookAppointment() {
                         }
                         className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${
                           form.appointmentTime === slot
-                            ? 'border-teal-600 bg-teal-600 text-white shadow-sm'
-                            : 'border-sky-200 bg-sky-50/50 text-slate-700 hover:border-teal-400'
+                            ? 'border-[#0D5968] bg-[#0D5968] text-white'
+                            : 'border-[#E2E8F0] bg-[#EAF6F8]/40 text-[#183B45] hover:border-[#13A89E]'
                         }`}
                       >
                         {slot}
@@ -377,7 +383,7 @@ export default function BookAppointment() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#183B45]">
                     Additional Message (Optional)
                   </label>
                   <textarea
@@ -386,7 +392,7 @@ export default function BookAppointment() {
                     value={form.message}
                     onChange={handleChange}
                     placeholder="Share any symptoms, tooth pain, or preferences..."
-                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-4 py-3 text-sm outline-none focus:border-teal-600 focus:bg-white"
+                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#EAF6F8]/40 px-4 py-3 text-sm text-[#183B45] outline-none transition focus:border-[#13A89E] focus:bg-white focus:ring-2 focus:ring-[#13A89E]/20"
                   />
                 </div>
               </div>
@@ -396,16 +402,16 @@ export default function BookAppointment() {
                   type="submit"
                   disabled={btnState !== 'idle'}
                   aria-label="Confirm Appointment"
-                  className={`relative flex h-14 items-center justify-center overflow-hidden rounded-full font-bold transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`relative flex h-13 items-center justify-center overflow-hidden rounded-full font-semibold transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     btnState === 'loading'
-                      ? 'w-14 bg-white shadow-md'
+                      ? 'w-13 bg-white shadow-sm'
                       : btnState === 'success'
-                      ? 'w-full bg-[#0EA5E9] text-white shadow-lg shadow-[#0EA5E9]/30'
-                      : 'w-full bg-[#0E6278] text-white shadow-lg shadow-[#0E6278]/25 hover:bg-[#0B4F61]'
+                      ? 'w-full bg-[#13A89E] text-white'
+                      : 'w-full bg-[#0D5968] text-white hover:bg-[#13A89E]'
                   }`}
                 >
                   {btnState === 'idle' && (
-                    <span className="inline-flex items-center gap-2 text-base">
+                    <span className="inline-flex items-center gap-2 text-sm sm:text-base">
                       <CalendarCheck2 className="h-5 w-5" />
                       Confirm Appointment
                     </span>
@@ -414,7 +420,7 @@ export default function BookAppointment() {
                   {btnState === 'loading' && (
                     <svg
                       viewBox="0 0 56 56"
-                      className="h-14 w-14"
+                      className="h-13 w-13"
                       aria-hidden="true"
                     >
                       <circle
@@ -430,7 +436,7 @@ export default function BookAppointment() {
                         cy="28"
                         r="24"
                         fill="none"
-                        stroke="#0EA5E9"
+                        stroke="#13A89E"
                         strokeWidth="3.5"
                         strokeLinecap="round"
                         strokeDasharray="150.8"
@@ -449,11 +455,10 @@ export default function BookAppointment() {
 
             {/* Right 4-Step Dental Process Timeline */}
             <aside className="flex lg:col-span-5">
-              <div className="relative flex w-full flex-col justify-between gap-8 rounded-[24px] border border-sky-100 bg-white p-7 shadow-sm sm:p-10">
-                {/* Vertical Connecting Line */}
+              <div className="relative flex w-full flex-col justify-between gap-8 rounded-2xl border border-[#E2E8F0] bg-[#EAF6F8]/60 p-7 sm:p-9">
                 <div
                   aria-hidden="true"
-                  className="absolute bottom-16 left-[59px] top-16 w-px bg-teal-600/30 sm:left-[75px]"
+                  className="absolute bottom-16 left-[59px] top-16 w-px bg-[#13A89E]/35 sm:left-[67px]"
                 />
 
                 {[
@@ -461,41 +466,41 @@ export default function BookAppointment() {
                     step: 1,
                     icon: ClipboardCheck,
                     title: 'Book Your Consultation',
-                    desc: 'Begin your journey with a seamless appointment experience. Our team ensures a warm welcome and smooth onboarding.',
+                    desc: 'Choose your preferred service, date, and time slot in under a minute.',
                   },
                   {
                     step: 2,
                     icon: Stethoscope,
-                    title: 'Expert Diagnosis & Guidance',
-                    desc: 'Comprehensive evaluation by experienced dental specialists. Clear insights and honest advice tailored to your needs.',
+                    title: 'Confirm on WhatsApp',
+                    desc: 'Your booking details open pre-filled in WhatsApp for instant clinic confirmation.',
                   },
                   {
                     step: 3,
                     icon: ShieldCheck,
                     title: 'Personalized Treatment Plan',
-                    desc: 'A carefully crafted plan designed for your smile goals. Combining advanced technology with precision-driven care.',
+                    desc: 'Dr. M. Divya explains your oral health clearly with transparent care options.',
                   },
                   {
                     step: 4,
                     icon: Smile,
                     title: 'Achieve Your Confident Smile',
-                    desc: 'Experience comfortable treatment and lasting results. Walk away with a healthy, radiant, and confident smile.',
+                    desc: 'Comfortable, gentle treatment designed for lasting dental wellness.',
                   },
                 ].map((item) => (
-                  <div key={item.step} className="process-step group relative flex cursor-pointer items-start gap-5">
+                  <div key={item.step} className="process-step group relative flex items-start gap-5">
                     <div className="relative shrink-0">
-                      <div className="process-icon-box flex h-16 w-16 items-center justify-center rounded-2xl border border-teal-600/40 bg-white text-[#0E6278] shadow-sm sm:h-[72px] sm:w-[72px]">
-                        <item.icon className="h-7 w-7 sm:h-8 sm:w-8" />
+                      <div className="process-icon-box flex h-16 w-16 items-center justify-center rounded-2xl border border-[#E2E8F0] bg-white text-[#0D5968]">
+                        <item.icon className="h-7 w-7" />
                       </div>
-                      <span className="absolute -right-2 -top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-[#0E6278] text-xs font-bold text-white shadow transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#0EA5E9]">
+                      <span className="absolute -right-2 -top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-[#0D5968] text-xs font-bold text-white transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#13A89E]">
                         {item.step}
                       </span>
                     </div>
                     <div>
-                      <h3 className="text-lg font-extrabold text-[#0B253A] transition-colors duration-300 group-hover:text-[#0E6278] sm:text-xl">
+                      <h3 className="text-lg font-bold text-[#183B45] transition-colors group-hover:text-[#0D5968]">
                         {item.title}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                      <p className="mt-1 text-sm leading-relaxed text-[#64748B]">
                         {item.desc}
                       </p>
                     </div>
