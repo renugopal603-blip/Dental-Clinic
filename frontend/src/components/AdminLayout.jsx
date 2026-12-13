@@ -63,8 +63,8 @@ export default function AdminLayout({
           <Link to="/admin" className="flex items-center gap-2.5">
             <SmilixToothLogo light />
             <div>
-              <span className="block text-xl font-extrabold leading-none text-white">
-                Smilix
+              <span className="block text-lg font-extrabold leading-none text-white">
+                Divya Dental Clinic
               </span>
               <span className="mt-0.5 block text-[11px] font-semibold tracking-wider text-sky-300 uppercase">
                 Admin Portal
@@ -90,11 +90,10 @@ export default function AdminLayout({
                 onTabChange('overview');
                 setSidebarOpen(false);
               }}
-              className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold transition ${
-                activeTab === 'overview'
-                  ? 'bg-[#0E6278] text-white shadow-sm'
-                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
-              }`}
+              className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold transition ${activeTab === 'overview'
+                ? 'bg-[#0E6278] text-white shadow-sm'
+                : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                }`}
             >
               <LayoutDashboard className="h-4 w-4" />
               <span>Dashboard</span>
@@ -103,11 +102,10 @@ export default function AdminLayout({
             <Link
               to="/admin"
               onClick={() => setSidebarOpen(false)}
-              className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                activeTab === 'overview'
-                  ? 'bg-[#0E6278] text-white shadow-sm'
-                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
-              }`}
+              className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${activeTab === 'overview'
+                ? 'bg-[#0E6278] text-white shadow-sm'
+                : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                }`}
             >
               <LayoutDashboard className="h-4 w-4" />
               <span>Dashboard</span>
@@ -124,11 +122,10 @@ export default function AdminLayout({
                   onTabChange(item.id);
                   setSidebarOpen(false);
                 }}
-                className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold transition ${
-                  isActive
-                    ? 'bg-[#0E6278] text-white shadow-sm'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white'
-                }`}
+                className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold transition ${isActive
+                  ? 'bg-[#0E6278] text-white shadow-sm'
+                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                  }`}
               >
                 <span className="flex items-center gap-3">
                   <item.icon className="h-4 w-4" />
@@ -145,11 +142,10 @@ export default function AdminLayout({
                 key={item.id}
                 to="/admin"
                 onClick={() => setSidebarOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                  isActive
-                    ? 'bg-[#0E6278] text-white shadow-sm'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white'
-                }`}
+                className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${isActive
+                  ? 'bg-[#0E6278] text-white shadow-sm'
+                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                  }`}
               >
                 <item.icon className="h-4 w-4" />
                 <span>{item.label}</span>
@@ -213,7 +209,7 @@ export default function AdminLayout({
                 {title}
               </h1>
               <p className="hidden text-xs text-slate-500 sm:block">
-                Smilix Dental Multispeciality Hospital &bull; Thazhambur, Chennai
+                Divya Dental Clinic &bull; Veerappa Nagar, Krishnagiri
               </p>
             </div>
           </div>

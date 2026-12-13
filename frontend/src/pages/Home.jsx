@@ -18,15 +18,15 @@ import BlobButton from '../components/BlobButton';
 const HERO_SLIDES = [
   {
     eyebrow: 'Healthy Smile • Happy Life',
-    titleTop: 'Smilix Dental',
-    titleBottom: 'Multispeciality Hospital',
+    titleTop: 'Divya',
+    titleBottom: 'Dental Clinic',
     subtitle: 'Advanced Dental Care for a Brighter, Healthier Smile',
   },
   {
     eyebrow: '3D Digital Dentistry',
     titleTop: 'Pain-Free Implants',
     titleBottom: '& Smile Architecture',
-    subtitle: 'Computer-Guided Precision & Class-B Sterilization in Navalur, Chennai',
+    subtitle: 'Computer-Guided Precision & Class-B Sterilization in Krishnagiri, Tamil Nadu',
   },
   {
     eyebrow: 'Family & Pediatric Care',
@@ -38,246 +38,97 @@ const HERO_SLIDES = [
 
 const TESTIMONIALS = [
   {
-    name: 'Jerry Romario',
-    date: 'a day ago',
-    quote: 'Great atmosphere. Doctors & Staffs are very professional.',
-    avatar: '/images/reviews/jerry.png',
-    rating: 5,
-  },
-  {
-    name: 'soubramaniane ramamoorthy',
-    date: '2 days ago',
-    quote: 'Dr.sowmiya I am very happy to taken treatment here. Madhu madam assist good.',
-    initial: 'S',
-    avatarBg: '#8D6E63',
-    rating: 5,
-  },
-  {
-    name: 'Hari Krishnan',
-    date: '3 days ago',
-    quote: 'Over all dental care is good',
-    avatar: '/images/reviews/hari.png',
-    rating: 5,
-  },
-  {
-    name: 'Vichu Sree',
-    date: '3 days ago',
-    quote: 'I went for my tooth pain and cavity issues. They explained and treatment was so good.',
-    initial: 'V',
-    avatarBg: '#E65100',
-    rating: 5,
-  },
-  {
-    name: 'anna sheri george',
-    date: '4 days ago',
-    quote: 'Dr Sowmya has been really great during my first visit in this Clinc. The experience has been nice. Highly recommended',
-    avatar: '/images/reviews/anna.png',
-    rating: 5,
-  },
-  {
-    name: 'Ranjith Ranjithrr',
-    date: '4 days ago',
+    name: 'Emelda Princy',
+    date: '2 months ago',
     quote:
-      'I had a wonderful experience with my Invisalign treatment at Smilix Dental, Thalambur, Chennai, under the guidance of Dr. Nivedha Pravin. Dr. Nivedha explained the entire clear aligner treatment process in detail and made sure I was comfortable at every stage. The clinic is equipped with advanced technology, and the entire team is friendly, professional and supportive.',
-    avatar: '/images/reviews/ranjith.png',
+      "A Professional Doctor with utmost sincerity and responsibility towards her Patient. I have approached her clinic for RCT treatment. I'm very satisfied with her explanation and guidance with pain free treatment.Thank you Doctor",
+    initial: 'E',
+    avatarBg: '#7E57C2',
     rating: 5,
   },
   {
-    name: 'Vasanthi G',
-    date: '5 days ago',
-    quote: 'Doctor.sowmiya very excellent treatment',
-    initial: 'V',
-    avatarBg: '#5C6BC0',
-    rating: 5,
-  },
-  {
-    name: 'Prabhu R',
-    date: '5 days ago',
-    quote: 'Very quick service. Explained the procedure very clearly',
-    initial: 'P',
-    avatarBg: '#33691E',
-    rating: 5,
-  },
-  {
-    name: 'saranya m',
-    date: '6 days ago',
-    quote: 'Dr.Nivedha is very knowledgeable doctor. We had a good experience.',
-    initial: 'S',
-    avatarBg: '#AB47BC',
-    rating: 5,
-  },
-  {
-    name: 'Nandan',
-    date: 'a week ago',
-    quote: 'Very professional',
+    name: 'NAVEEN ABISHEK',
+    date: '2 years ago',
+    quote:
+      'One of the best dental clinic in Krishnagiri.. Dr.divya is very good qualified and skilled doctor and very kind in nature. Very friendly with patient explains our dental problems very well. For good treatment in affordable price can suggest this clinic.',
     initial: 'N',
-    avatarBg: '#1E293B',
+    avatarBg: '#3F51B5',
     rating: 5,
   },
   {
-    name: 'SS Real Estate',
-    date: 'a week ago',
+    name: 'Selva Kumar',
+    date: '7 months ago',
     quote:
-      'நான் 22/11/2026 அன்று சென்றேன். சிறப்பான வரவேற்பு. உயர்ந்த தொழில் நுட்பம். தரமான சிகிச்சை. வாழ்க. வளர்க!',
-    avatar: '/images/reviews/ss.png',
+      "Best clinic i've ever visited!....Many Thanks to miss divya for the quickest and painfree treatment.",
+    initial: 'S',
+    avatarBg: '#E64A19',
     rating: 5,
   },
   {
-    name: 'Krishna Nagarajan',
-    date: 'a week ago',
-    quote: 'The service was very good and helpful',
-    avatar: '/images/reviews/krishna.png',
-    rating: 5,
-  },
-  {
-    name: 'Vishnu Abi',
-    date: 'a week ago',
+    name: 'Jennifer Solomon',
+    date: 'a year ago',
     quote:
-      'Dr Nivetha Pravin is very friendly and patient,properly explain about the treatment options and the clinic has good infrastructure',
-    initial: 'V',
-    avatarBg: '#E65100',
+      'Nice, quality of treatment is very good.affordable cost.satisfied well, very good approach.total care of treatment is nice.thank u',
+    initial: 'J',
+    avatarBg: '#2E7D32',
     rating: 5,
   },
   {
-    name: 'Pavi Archu',
-    date: '2 weeks ago',
+    name: 'Roja Venkat',
+    date: '2 years ago',
     quote:
-      'I had a good experience at this dental clinic. The tooth extraction was done well, and the treatment was satisfactory. The doctors and staff were also good and supportive. Overall, everything else was good. Thank you for your service!',
-    avatar: '/images/reviews/pavi.png',
-    rating: 4,
-  },
-  {
-    name: 'nithya audhi',
-    date: '2 weeks ago',
-    quote: 'Went with daughter for dental issue.. They consulted me well thank you',
-    initial: 'n',
-    avatarBg: '#C2185B',
+      'I went for cavities issues for this hospital doctor fix my problem and given good treatment.doctor is So friendly approach to me.They give good suggestions to keep healthy my teeth.Very good treatment you can find in this hospital..',
+    initial: 'R',
+    avatarBg: '#78909C',
     rating: 5,
   },
   {
-    name: 'Swagath S',
-    date: '2 weeks ago',
-    quote: 'Came for tooth cleaning, and I’m really satisfied with the results, amazing happy with the service',
-    avatar: '/images/reviews/swagath.png',
+    name: 'Dhanasekaran Kumar',
+    date: '2 years ago',
+    quote:
+      'Very kind and good skilled doctor.. gone for ortho treatment . She recreated my smile TQ doctor Divya mam',
+    initial: 'D',
+    avatarBg: '#004D40',
     rating: 5,
   },
   {
-    name: 'Priscilla Sasikumar',
-    date: '2 weeks ago',
-    quote: 'Had good experience in Smilix.... friendly approach and clarifies the doubt clearly with patience....overall good to visit',
-    avatar: '/images/reviews/priscilla.png',
+    name: 'dhilip kumar',
+    date: '2 years ago',
+    quote:
+      'Good ambience and friendly doctor. I visited there for a root canal treatment. Right now I feel very well.',
+    initial: 'D',
+    avatarBg: '#0288D1',
     rating: 5,
   },
+];
+
+const ABOUT_CLINIC_IMAGES = [
   {
-    name: 'Magie',
-    date: '3 weeks ago',
-    quote: 'The doctor treated me well. It was a good experience. They treated me well every time I came for treatment. They worked hard for me. I am very grateful to the doctor who treated me.',
-    avatar: '/images/reviews/magie.png',
-    rating: 5,
+    src: '/images/clinic-operatory-1.jpg',
+    alt: 'Divya Dental Clinic Operatory Room',
   },
   {
-    name: 'Sumi Chitra',
-    date: '3 weeks ago',
-    quote: 'I came for the treatment for the cavity.. Dr. Sowmya is so friendly and professional. She explained everything clearly and provided a proper guidance.',
-    avatar: '/images/reviews/sumi.png',
-    rating: 5,
-  },
-  {
-    name: 'Harish Kumar',
-    date: 'a month ago',
-    quote: 'Had a really great experience at the clinic! Sowmiya doctor was extremely polite, patient, and took the time to explain the issue clearly before starting the procedure',
-    avatar: '/images/reviews/harish.png',
-    rating: 5,
-  },
-  {
-    name: 'karthikadevi sekar',
-    date: 'a month ago',
-    quote: 'Have done a scaling. It was so professional... keep up the good work',
-    initial: 'k',
-    avatarBg: '#00796B',
-    rating: 5,
-  },
-  {
-    name: 'M Ravi',
-    date: 'a month ago',
-    quote: 'Had my RCt and crown fixed at smilix dental Dr nivedha explained each and every steps clearly and professionally the whole procedure was pain free and the clinic ambience was neat and clean highly recommended',
-    avatar: '/images/reviews/mravi.png',
-    rating: 5,
-  },
-  {
-    name: 'Aakash Varun',
-    date: 'a month ago',
-    quote: 'Had a great experience with Dr. Nivedha for my root canal treatment. She listened patiently, gave clear guidance, and made me feel comfortable throughout the procedure. The assisting doctor was also excellent, and the clinic had high-quality equipment. Overall, a very professional and reassuring experience. Highly recommend!',
-    avatar: '/images/reviews/aakash.png',
-    rating: 5,
-  },
-  {
-    name: 'Chitra Arun',
-    date: 'a month ago',
-    quote: 'It was a wonderful experience in Smilix Dental. Dr.Nivetha, Dr.Sowmiya are very professional and comfortable, Assistant Madhu was very friendly. Treatment was painless and clinic is very clean.Highly recommend!',
-    initial: 'C',
-    avatarBg: '#5E35B1',
-    rating: 5,
-  },
-  {
-    name: 'Pradeep Prabhakaran',
-    date: 'a month ago',
-    quote: 'Did scaling and filling for my daughter. Impressed with the service, care and results. Recommended',
-    avatar: '/images/reviews/pradeep.png',
-    rating: 5,
-  },
-  {
-    name: 'Binesh Mk',
-    date: 'a month ago',
-    quote: 'This was our first visit for my mom’s tooth extraction. Sowmya explained the pre-treatment and post-treatment care very clearly, which made us feel comfortable and confident. We are happy with the experience and appreciate her care and guidance. Thank you',
-    avatar: '/images/reviews/binesh.png',
-    rating: 4,
-  },
-  {
-    name: 'Precisaligner SriLanka',
-    date: 'a month ago',
-    quote: 'Good explanation on aligners , good customer service .',
-    avatar: '/images/reviews/precisaligner.png',
-    rating: 5,
-  },
-  {
-    name: 'Aniita Shree',
-    date: 'a month ago',
-    quote: 'Clearer all my doubts regarding wisdom tooth removal.highly recommanded',
-    initial: 'A',
-    avatarBg: '#455A64',
-    rating: 5,
-  },
-  {
-    name: 'Vignesh Shankar',
-    date: 'a month ago',
-    quote: 'Dr. Sowmya did the scaling for me.. comfortable and good',
-    initial: 'V',
-    avatarBg: '#EF6C00',
-    rating: 5,
-  },
-  {
-    name: 'Balaji P',
-    date: 'a month ago',
-    quote: 'I consulted the doctor for my wife, and we had a very good experience. The doctors were extremely friendly, patient, and professional. They carefully understood the problem, explained everything clearly, and provided a proper diagnosis and treatment guidance. We really appreciated the way they handled the consultation and made us feel comfortable. Highly recommended for their excellent care and professionalism.',
-    avatar: '/images/reviews/balaji.png',
-    rating: 5,
+    src: '/images/clinic-operatory-2.jpg',
+    alt: 'Divya Dental Clinic Treatment Chair & Equipment',
   },
 ];
 
 export default function Home() {
   const [treatments, setTreatments] = useState([]);
-  const [doctors, setDoctors] = useState([]);
   const [heroIndex, setHeroIndex] = useState(0);
+  const [aboutSlide, setAboutSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setAboutSlide((prev) => (prev + 1) % ABOUT_CLINIC_IMAGES.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     api
       .get('/treatments')
       .then((res) => setTreatments(res.data?.data || []))
-      .catch(() => { });
-    api
-      .get('/doctors')
-      .then((res) => setDoctors(res.data?.data || []))
       .catch(() => { });
   }, []);
 
@@ -291,7 +142,7 @@ export default function Home() {
         <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[55%]">
           <img
             src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=80"
-            alt="Smilix Dental Multispeciality Hospital Reception"
+            alt="Divya Dental Clinic Reception"
             className="h-72 w-full object-cover sm:h-96 lg:h-full"
           />
           {/* Curved Gradient/Cyan Arc Overlay separating left text & right photo */}
@@ -397,35 +248,51 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. ABOUT SMILIX DENTAL + MISSION & VISION (3-Column Section) */}
+      {/* 2. ABOUT DIVYA DENTAL CLINIC + MISSION & VISION (3-Column Section) */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 items-center gap-7 rounded-[24px] bg-white p-5 shadow-sm sm:gap-10 sm:rounded-[28px] sm:p-10 lg:grid-cols-12">
-          {/* Left: Auto-playing Clinic Video */}
+          {/* Left: Auto-Scrolling Clinic Photos */}
           <div className="relative lg:col-span-4">
-            <div className="overflow-hidden rounded-2xl bg-white shadow-md">
-              <video
-                src="/videos/smilix-about.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                controls={false}
-                disablePictureInPicture
-                className="pointer-events-none h-60 w-full origin-center scale-[1.12] object-cover sm:h-80"
-              />
+            <div className="relative overflow-hidden rounded-2xl bg-slate-100 shadow-md">
+              <div
+                className="flex transition-transform duration-700 ease-in-out"
+                style={{ transform: `translateX(-${aboutSlide * 100}%)` }}
+              >
+                {ABOUT_CLINIC_IMAGES.map((img) => (
+                  <img
+                    key={img.src}
+                    src={img.src}
+                    alt={img.alt}
+                    className="h-60 w-full shrink-0 object-cover object-center sm:h-80"
+                  />
+                ))}
+              </div>
+              <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/35 px-2.5 py-1 backdrop-blur-xs">
+                {ABOUT_CLINIC_IMAGES.map((img, i) => (
+                  <button
+                    key={img.src}
+                    type="button"
+                    onClick={() => setAboutSlide(i)}
+                    aria-label={`View clinic photo ${i + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      aboutSlide === i ? 'w-5 bg-white' : 'w-2 bg-white/55'
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
 
           {/* Middle: About Copy */}
           <div className="text-center lg:col-span-4 lg:text-left">
             <span className="text-xs font-bold tracking-wider text-[#147B8C] uppercase sm:text-sm">
-              About Smilix Dental
+              About Divya Dental Clinic
             </span>
             <h2 className="mt-2 text-2xl font-extrabold leading-snug text-[#0B253A] sm:text-3xl">
-              Your Trusted Dental Care Partner in Navalur, Chennai
+              Your Trusted Dental Care Partner in Krishnagiri, Tamil Nadu
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-base">
-              At Smilix Dental Multispeciality Hospital, we are committed to providing
+              At Divya Dental Clinic, we are committed to providing
               world-class dental care with advanced technology, experienced specialists
               and a patient-first approach.
             </p>
@@ -523,96 +390,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. OUR EXPERT DOCTORS — Meet Our Specialists */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
-        <div className="rounded-[24px] bg-white p-5 shadow-sm sm:rounded-[28px] sm:p-10">
-          <div className="text-center">
-            <div className="inline-flex items-center gap-3 text-xs font-bold tracking-wider text-[#147B8C] uppercase sm:text-sm">
-              <span className="h-px w-8 bg-sky-200" />
-              <span>Our Expert Doctors</span>
-              <span className="h-px w-8 bg-sky-200" />
-            </div>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#0B253A] sm:text-4xl">
-              Meet Our Specialists
-            </h2>
-          </div>
-
-          <div className="mt-7 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-            {doctors.map((doc) => (
-              <div
-                key={doc._id || doc.slug}
-                className="flex flex-col justify-between rounded-2xl border border-sky-100 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                <div>
-                  <div className="image-sheen h-64 overflow-hidden rounded-xl bg-sky-50">
-                    <img
-                      src={doc.image}
-                      alt={doc.name}
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
-                  <h3 className="mt-4 text-xl font-extrabold text-[#0B253A]">
-                    {doc.name}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-slate-500">
-                    {doc.qualification}
-                  </p>
-                  <p className="mt-1 text-sm font-bold text-[#0EA5E9]">
-                    {doc.specialization}
-                  </p>
-                  <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-600">
-                    <Calendar className="h-4 w-4 text-[#147B8C]" />
-                    <span>Consultation: {doc.availabilityDays}</span>
-                  </div>
-                </div>
-
-                <BlobButton
-                  to={`/book-appointment?doctor=${encodeURIComponent(doc.name)}`}
-                  className="mt-5 w-full px-5 py-3 text-sm font-semibold"
-                >
-                  Book Appointment
-                </BlobButton>
-              </div>
-            ))}
-
-            {/* Promo Card: Expert Care. Beautiful Smiles. */}
-            <div className="relative flex flex-col items-center justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#E6F4FA] to-[#D4EEFA] p-6 text-center sm:items-start sm:p-8 sm:text-left">
-              <svg
-                viewBox="0 0 100 100"
-                fill="none"
-                className="pointer-events-none absolute -bottom-4 -right-6 h-44 w-44 opacity-35"
-                aria-hidden="true"
-              >
-                <path
-                  d="M30 16C20 16 14 25 14 36C14 48 20 56 24 68C27 77 28 88 35 88C41 88 43 78 50 78C57 78 59 88 65 88C72 88 73 77 76 68C80 56 86 48 86 36C86 25 80 16 70 16C62 16 57 20 50 20C43 20 38 16 30 16Z"
-                  stroke="#0EA5E9"
-                  strokeWidth="4"
-                />
-              </svg>
-
-              <div className="relative z-10">
-                <h3 className="text-2xl font-extrabold leading-snug text-[#0B253A]">
-                  Expert Care.
-                  <br />
-                  Beautiful Smiles.
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-700">
-                  Book an appointment with our specialists today for personalized,
-                  pain-free dental care!
-                </p>
-              </div>
-
-              <BlobButton
-                to="/doctors"
-                className="relative z-10 mt-6 w-fit px-6 py-3 text-sm font-semibold shadow-sm"
-              >
-                View All Doctors <ArrowRight className="h-4 w-4" />
-              </BlobButton>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 5. FULL-WIDTH ANIMATED PATIENT REVIEWS MARQUEE (Left-to-Right) */}
       <section className="w-full overflow-hidden py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6">
@@ -660,7 +437,7 @@ export default function Home() {
             {[...TESTIMONIALS, ...TESTIMONIALS].map((item, idx) => (
               <div
                 key={`${item.name}-${idx}`}
-                className="review-card flex w-[280px] shrink-0 flex-col justify-between rounded-2xl border border-sky-100 bg-white p-5 shadow-sm sm:w-[420px] sm:p-6"
+                className="review-card flex w-[280px] shrink-0 flex-col justify-start rounded-2xl border border-sky-100 bg-white p-5 shadow-sm sm:w-[420px] sm:p-6"
               >
                 {/* Profile Picture & Name ABOVE */}
                 <div className="flex items-center gap-3.5 border-b border-slate-100 pb-4">
@@ -703,7 +480,7 @@ export default function Home() {
                 </div>
 
                 {/* Review Text BELOW in Double Quotations */}
-                <p className="mt-4 line-clamp-4 text-[15px] leading-relaxed text-slate-700">
+                <p className="mt-4 text-[15px] leading-relaxed text-slate-700">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
@@ -746,16 +523,10 @@ export default function Home() {
                 </h3>
                 <div className="mt-1.5 flex flex-wrap gap-x-6 gap-y-1">
                   <a
-                    href="tel:+917550320327"
+                    href="tel:07339514432"
                     className="text-lg font-extrabold text-[#0B253A] hover:text-[#0E6278] sm:text-xl"
                   >
-                    +91 75503 20327
-                  </a>
-                  <a
-                    href="tel:+917550326555"
-                    className="text-lg font-bold text-[#147B8C] hover:text-[#0E6278] sm:text-xl"
-                  >
-                    +91 75503 26555
+                    07339514432
                   </a>
                 </div>
               </div>

@@ -5,12 +5,31 @@ import {
   Check,
   CheckCircle2,
   ClipboardCheck,
+  MessageCircle,
   ShieldCheck,
   Smile,
   Stethoscope,
 } from 'lucide-react';
 import api from '../api/api';
 import BlobButton from '../components/BlobButton';
+
+const CLINIC_WHATSAPP_NUMBER = '917339514432';
+
+function buildWhatsAppBookingUrl(booking) {
+  const lines = [
+    '*New Appointment Request - Divya Dental Clinic*',
+    booking.bookingId ? `Booking ID: ${booking.bookingId}` : null,
+    `Name: ${booking.patientName}`,
+    `Phone: ${booking.phone}`,
+    `Email: ${booking.email}`,
+    `Service: ${booking.treatment}`,
+    `Date: ${booking.appointmentDate}`,
+    `Time Slot: ${booking.appointmentTime}`,
+    booking.message ? `Message: ${booking.message}` : null,
+  ].filter(Boolean);
+
+  return `https://wa.me/${CLINIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
 
 const TIME_SLOTS = [
   '09:30 AM',
@@ -36,13 +55,11 @@ export default function BookAppointment() {
   const todayStr = getTodayDateString();
 
   const [treatments, setTreatments] = useState([]);
-  const [doctors, setDoctors] = useState([]);
   const [form, setForm] = useState({
     patientName: '',
     phone: '',
     email: '',
     treatment: searchParams.get('treatment') || '',
-    doctor: searchParams.get('doctor') || '',
     appointmentDate: todayStr,
     appointmentTime: '10:30 AM',
     message: '',
@@ -56,10 +73,6 @@ export default function BookAppointment() {
     api
       .get('/treatments')
       .then((res) => setTreatments(res.data?.data || []))
-      .catch(() => {});
-    api
-      .get('/doctors')
-      .then((res) => setDoctors(res.data?.data || []))
       .catch(() => {});
   }, []);
 
@@ -96,10 +109,16 @@ export default function BookAppointment() {
         new Promise((resolve) => setTimeout(resolve, 950)),
       ]);
       if (res.data?.success) {
+        const savedBooking = res.data.data;
+        const whatsappUrl = buildWhatsAppBookingUrl(savedBooking);
         setBtnState('success');
         setTimeout(() => {
-          setConfirmedBooking(res.data.data);
+          setConfirmedBooking(savedBooking);
           setBtnState('idle');
+          const win = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+          if (!win) {
+            window.location.href = whatsappUrl;
+          }
         }, 850);
       } else {
         setBtnState('idle');
@@ -120,7 +139,6 @@ export default function BookAppointment() {
       phone: '',
       email: '',
       treatment: '',
-      doctor: '',
       appointmentDate: todayStr,
       appointmentTime: '10:30 AM',
       message: '',
@@ -138,8 +156,8 @@ export default function BookAppointment() {
             Book Your Dental Visit
           </h1>
           <p className="mt-3 text-base text-slate-600">
-            Schedule a consultation at Smilix Dental Multispeciality Hospital, Navalur,
-            Chennai and receive an instant booking reference.
+            Schedule a consultation at Divya Dental Clinic, Veerappa Nagar,
+            Krishnagiri and receive an instant booking reference.
           </p>
         </div>
 
@@ -154,7 +172,9 @@ export default function BookAppointment() {
                 Appointment Request Confirmed!
               </h2>
               <p className="mt-1 text-sm text-slate-600">
-                Your appointment has been saved. Please keep your Booking ID for reference.
+                Your appointment has been saved. WhatsApp is opening with your booking
+                details pre-filled — please tap <strong>Send</strong> in WhatsApp to
+                notify the clinic.
               </p>
 
               <div className="mt-5 rounded-2xl border border-teal-200 bg-sky-50 px-6 py-3">
@@ -186,13 +206,9 @@ export default function BookAppointment() {
                   {confirmedBooking.status}
                 </p>
               </div>
-              <div>
+              <div className="sm:col-span-2">
                 <span className="text-xs font-semibold text-slate-500">Treatment</span>
                 <p className="font-bold text-teal-700">{confirmedBooking.treatment}</p>
-              </div>
-              <div>
-                <span className="text-xs font-semibold text-slate-500">Doctor</span>
-                <p className="font-bold text-slate-900">{confirmedBooking.doctor}</p>
               </div>
               <div>
                 <span className="text-xs font-semibold text-slate-500">Date</span>
@@ -215,6 +231,15 @@ export default function BookAppointment() {
             </div>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <a
+                href={buildWhatsAppBookingUrl(confirmedBooking)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1EB954]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Send via WhatsApp
+              </a>
               <BlobButton
                 type="button"
                 onClick={handleBookAnother}
@@ -312,26 +337,7 @@ export default function BookAppointment() {
                   </select>
                 </div>
 
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                    Select Doctor (Optional)
-                  </label>
-                  <select
-                    name="doctor"
-                    value={form.doctor}
-                    onChange={handleChange}
-                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-4 py-3 text-sm outline-none focus:border-teal-600 focus:bg-white"
-                  >
-                    <option value="">Any Available Specialist</option>
-                    {doctors.map((d) => (
-                      <option key={d._id || d.slug} value={d.name}>
-                        {d.name} ({d.specialization})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
+                <div className="sm:col-span-2">
                   <label className="mb-1.5 block text-xs font-semibold text-slate-700">
                     Appointment Date *
                   </label>

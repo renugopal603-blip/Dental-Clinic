@@ -29,7 +29,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.get('/api/health', (req, res) => {
   res.json({
     success: true,
-    service: 'Smilix Dental Multispeciality Hospital API',
+    service: 'Divya Dental Clinic API',
     timestamp: new Date().toISOString(),
   });
 });
@@ -59,7 +59,7 @@ async function startServer() {
   await seedDatabase();
 
   app.listen(PORT, () => {
-    console.log(`Smilix Dental API server running on http://localhost:${PORT}`);
+    console.log(`Divya Dental Clinic API server running on http://localhost:${PORT}`);
   });
 }
 

@@ -126,7 +126,7 @@ export default function TreatmentDetail() {
               <span>Typical Duration: {treatment.duration}</span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-slate-600">
-              Ready to consult our specialist at Smilix Dental, Navalur? Book your
+              Ready to consult our specialist at Divya Dental Clinic, Krishnagiri? Book your
               appointment online and receive an instant booking reference.
             </p>
             <BlobButton

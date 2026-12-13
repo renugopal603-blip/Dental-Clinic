@@ -41,7 +41,7 @@ router.post(
 
       return res.status(201).json({
         success: true,
-        message: 'Thank you for contacting Smilix Dental! Our team will reach out shortly.',
+        message: 'Thank you for contacting Divya Dental Clinic! Our team will reach out shortly.',
         data: contact,
       });
     } catch (err) {

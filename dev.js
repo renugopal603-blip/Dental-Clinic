@@ -20,7 +20,7 @@ function runService(name, cwd, args) {
   return proc;
 }
 
-console.log('Starting Smilix Dental Backend (port 5000) & Frontend (port 5173)...');
+console.log('Starting Divya Dental Clinic Backend (port 5000) & Frontend (port 5173)...');
 const backend = runService('backend', 'backend', ['start']);
 const frontend = runService('frontend', 'frontend', ['run', 'dev']);
 

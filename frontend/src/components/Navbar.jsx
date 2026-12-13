@@ -5,19 +5,26 @@ import api from '../api/api';
 import BlobButton from './BlobButton';
 
 const DEFAULT_TREATMENT_LINKS = [
-  { label: 'Root Canal Treatment (RCT)', slug: 'root-canal-treatment' },
-  { label: 'Crowns and Bridges', slug: 'crowns-and-bridges' },
-  { label: 'Tooth Fillings', slug: 'tooth-fillings' },
-  { label: 'Tooth Extraction', slug: 'tooth-extraction' },
-  { label: 'Dentures', slug: 'dentures' },
-  { label: 'Dental Implants', slug: 'dental-implants' },
-  { label: 'Braces & Aligners', slug: 'braces-and-aligners' },
-  { label: 'Laser Dentistry', slug: 'laser-dentistry' },
-  { label: 'Kids Dentistry', slug: 'kids-dentistry' },
-  { label: 'Teeth Cleaning', slug: 'teeth-cleaning' },
-  { label: 'Teeth Whitening', slug: 'teeth-whitening' },
-  { label: 'Smile Makeover', slug: 'smile-makeover' },
-  { label: 'Cosmetic Dentistry', slug: 'cosmetic-dentistry' },
+  { label: 'Teeth whitening', slug: 'teeth-whitening' },
+  { label: 'Bonding', slug: 'bonding' },
+  { label: 'Check-ups', slug: 'check-ups' },
+  { label: 'Cosmetic procedures', slug: 'cosmetic-procedures' },
+  { label: 'Dental implants', slug: 'dental-implants' },
+  { label: 'Dentures & bridges', slug: 'dentures-and-bridges' },
+  { label: 'Emergency care', slug: 'emergency-care' },
+  { label: 'Extractions', slug: 'extractions' },
+  { label: 'Fillings and sealants', slug: 'fillings-and-sealants' },
+  { label: 'Laser dentistry', slug: 'laser-dentistry' },
+  { label: 'Mouth guards', slug: 'mouth-guards' },
+  { label: 'Online dentist booking', slug: 'online-dentist-booking' },
+  { label: 'Oral surgery', slug: 'oral-surgery' },
+  { label: 'Paediatrics', slug: 'paediatrics' },
+  { label: 'Root canals', slug: 'root-canals' },
+  { label: 'Teeth cleaning', slug: 'teeth-cleaning' },
+  { label: 'Teeth reshaping', slug: 'teeth-reshaping' },
+  { label: 'Veneers & crowns', slug: 'veneers-and-crowns' },
+  { label: 'X-ray', slug: 'x-ray' },
+  { label: 'Scaling', slug: 'scaling' },
 ];
 
 export function SmilixToothLogo({ light = false }) {
@@ -80,11 +87,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-sm backdrop-blur-md">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 sm:px-8">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-2.5 sm:gap-3">
           <SmilixToothLogo />
           <div>
-            <span className="block text-2xl font-extrabold leading-none tracking-tight text-[#0B253A] sm:text-[26px]">
-              Smilix
+            <span className="block whitespace-nowrap text-lg font-extrabold leading-none tracking-tight text-[#0B253A] sm:text-xl">
+              Divya Dental Clinic
             </span>
             <span className="mt-1 block text-xs font-semibold text-slate-600">
               crafting healthy smiles
@@ -93,7 +100,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links (6 items matching mockup) */}
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden items-center gap-6 xl:gap-8 lg:flex">
           <NavLink to="/" end className={navLinkClass}>
             Home
           </NavLink>
@@ -124,29 +131,44 @@ export default function Navbar() {
             </NavLink>
 
             <div
-              className={`absolute left-0 top-full w-64 origin-top pt-3 transition-all duration-300 ${treatmentsOpen
+              className={`absolute left-0 top-full w-[460px] origin-top pt-3 transition-all duration-300 ${treatmentsOpen
                 ? 'visible scale-y-100 opacity-100'
                 : 'invisible scale-y-90 opacity-0'
                 }`}
             >
-              <div className="rounded-2xl border border-sky-100 bg-[#0E6278] p-2 shadow-xl">
-                {treatmentLinks.map((item) => (
-                  <Link
-                    key={item.slug}
-                    to={`/treatments/${item.slug}`}
-                    onClick={() => setTreatmentsOpen(false)}
-                    className="block rounded-xl px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/15"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+              <div className="grid grid-cols-2 gap-2 rounded-2xl border border-sky-100 bg-[#0E6278] p-3 shadow-xl">
+                <div className="flex flex-col gap-0.5">
+                  {treatmentLinks
+                    .slice(0, Math.ceil(treatmentLinks.length / 2))
+                    .map((item) => (
+                      <Link
+                        key={item.slug}
+                        to={`/treatments/${item.slug}`}
+                        onClick={() => setTreatmentsOpen(false)}
+                        className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white transition hover:bg-white/15"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  {treatmentLinks
+                    .slice(Math.ceil(treatmentLinks.length / 2))
+                    .map((item) => (
+                      <Link
+                        key={item.slug}
+                        to={`/treatments/${item.slug}`}
+                        onClick={() => setTreatmentsOpen(false)}
+                        className="block rounded-xl px-3.5 py-2 text-sm font-medium text-white transition hover:bg-white/15"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                </div>
               </div>
             </div>
           </div>
 
-          <NavLink to="/doctors" className={navLinkClass}>
-            Doctors
-          </NavLink>
           <NavLink to="/book-appointment" className={navLinkClass}>
             Appointments
           </NavLink>
@@ -235,13 +257,6 @@ export default function Navbar() {
                 </div>
               )}
             </div>
-            <NavLink
-              to="/doctors"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-sky-50"
-            >
-              Doctors
-            </NavLink>
             <NavLink
               to="/book-appointment"
               onClick={() => setMobileOpen(false)}

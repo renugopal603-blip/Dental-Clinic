@@ -39,7 +39,7 @@ export default function AdminLogin() {
           to="/"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-white"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to Smilix Dental Website
+          <ArrowLeft className="h-4 w-4" /> Back to Divya Dental Clinic Website
         </Link>
       </div>
       <div className="w-full max-w-md rounded-[24px] border border-sky-100 bg-white p-8 shadow-2xl">
@@ -48,7 +48,7 @@ export default function AdminLogin() {
             <Lock className="h-7 w-7" />
           </div>
           <h1 className="mt-4 text-2xl font-extrabold text-slate-900">
-            Smilix Admin Portal
+            Divya Dental Clinic Admin Portal
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             Sign in to manage patient appointments &amp; clinic inquiries.

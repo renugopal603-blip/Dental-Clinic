@@ -57,11 +57,11 @@ export default function Contact() {
             Contact Us
           </span>
           <h1 className="mt-2 text-4xl font-extrabold text-slate-900 sm:text-5xl">
-            Visit Smilix Dental, Navalur
+            Visit Divya Dental Clinic, Krishnagiri
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-slate-600">
-            Have a dental question or need directions to our Navalur, Chennai hospital?
-            Reach out via phone, WhatsApp, or the form below.
+            Indian Bank Opposite, Bangalore Rd, Veerappa Nagar, Krishnagiri, Tamil Nadu
+            635002. Reach out via phone, WhatsApp, or the form below.
           </p>
         </div>
       </section>
@@ -76,7 +76,7 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              title="@smilixdental on Instagram"
+              title="@divyadentalclinic on Instagram"
               style={{ '--icon-color': '#DD2A7B' }}
               className="icon-anim icon-anim--light icon-fill"
             >
@@ -87,7 +87,7 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              title="Smilix Dental on Facebook"
+              title="Divya Dental Clinic on Facebook"
               style={{ '--icon-color': '#1877F2' }}
               className="icon-anim icon-anim--light icon-enter"
             >
@@ -98,14 +98,14 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="YouTube"
-              title="Smilix Dental on YouTube"
+              title="Divya Dental Clinic on YouTube"
               style={{ '--icon-color': '#FF0000' }}
               className="icon-anim icon-anim--light icon-expand"
             >
               <Youtube className="h-4 w-4" />
             </a>
             <a
-              href="https://wa.me/917550320327"
+              href="https://wa.me/917339514432"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
@@ -116,18 +116,18 @@ export default function Contact() {
               <MessageCircle className="h-4 w-4" />
             </a>
             <a
-              href="mailto:care@smilixdental.com"
+              href="mailto:care@divyadentalclinic.com"
               aria-label="Email"
-              title="Email care@smilixdental.com"
+              title="Email care@divyadentalclinic.com"
               style={{ '--icon-color': '#0EA5E9' }}
               className="icon-anim icon-anim--light icon-collapse"
             >
               <Mail className="h-4 w-4" />
             </a>
             <a
-              href="tel:+917550320327"
+              href="tel:07339514432"
               aria-label="Call"
-              title="Call +91 75503 20327"
+              title="Call 07339514432"
               style={{ '--icon-color': '#0E6278' }}
               className="icon-anim icon-anim--light icon-rotate"
             >
@@ -247,8 +247,8 @@ export default function Contact() {
 
           <div className="overflow-hidden rounded-[24px] border border-sky-100 shadow-sm">
             <iframe
-              title="Smilix Dental Multispeciality Hospital Thazhambur Navalur Chennai"
-              src="https://www.google.com/maps?q=Thazhambur,Navalur,Chennai,Tamil+Nadu&output=embed"
+              title="Divya Dental Clinic Indian Bank Opposite Bangalore Rd Veerappa Nagar Krishnagiri Tamil Nadu 635002"
+              src="https://www.google.com/maps?q=Indian+Bank+Opposite,Bangalore+Rd,Veerappa+Nagar,Krishnagiri,Tamil+Nadu+635002&output=embed"
               className="h-full min-h-[420px] w-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

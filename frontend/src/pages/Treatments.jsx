@@ -28,8 +28,8 @@ export default function Treatments() {
             Our Dental Treatments
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-slate-600">
-            Explore our 8 core multispeciality treatments—each backed by digital
-            diagnostics, experienced MDS specialists, and gentle clinical care.
+            Explore our 20 specialized dental services—each backed by digital
+            diagnostics, experienced specialists, and gentle clinical care.
           </p>
         </div>
       </section>
@@ -62,7 +62,7 @@ export default function Treatments() {
                 <div className={`lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-700">
-                      0{idx + 1} / Specialty
+                      {String(idx + 1).padStart(2, '0')} / Specialty
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
                       <Clock className="h-3.5 w-3.5 text-teal-600" />
